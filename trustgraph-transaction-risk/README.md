@@ -25,3 +25,5 @@ streamlit run dashboard/app.py
 The current generator uses `nx.write_gpickle`, which was removed in NetworkX 3. The compatibility constraint above is a workaround for the existing code. Generation overwrites `data/transactions.csv` and `data/payment_graph.gpickle`; use a disposable checkout if preserving prior outputs matters. Only deserialize pickle files from trusted sources.
 
 This project uses synthetic data for educational purposes, not production fraud decisions.
+
+The generator uses exclusive upper bounds for entity IDs (customers 1–799, merchants 1–149, devices 1–599, IPs 1–999). These are identifier ranges, not guaranteed observed unique counts. The graph uses typed prefixes so identical numeric IDs in different entity classes remain distinct.
