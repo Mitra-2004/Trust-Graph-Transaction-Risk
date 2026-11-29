@@ -27,3 +27,7 @@ The current generator uses `nx.write_gpickle`, which was removed in NetworkX 3. 
 This project uses synthetic data for educational purposes, not production fraud decisions.
 
 The generator uses exclusive upper bounds for entity IDs (customers 1–799, merchants 1–149, devices 1–599, IPs 1–999). These are identifier ranges, not guaranteed observed unique counts. The graph uses typed prefixes so identical numeric IDs in different entity classes remain distinct.
+
+## Regression test
+
+From this project directory, after installing the dependencies and the NetworkX compatibility version above, run `python -m unittest discover -s tests -v`. The graph test generates artifacts in a temporary directory and compares the typed edges against the generated CSV. It does not overwrite the project's existing data files.
